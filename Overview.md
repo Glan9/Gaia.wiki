@@ -82,6 +82,6 @@ Functions are called using arrow operators, which point at the function to call.
 
 |   | Function above | Function below | Same function |
 |---|:---:|:---:|:---:|
-| As a nilad | ⇑ | ↑ | ⇈ |
-| As a monad | ⇓ | ↓ | ⇊ |
-| As a dyad  | ⇐ | ← | ⇇ |
+| As a nilad | ⇑ | ⇓ | ⇐ |
+| As a monad | ↑ | ↓ | ← |
+| As a dyad  | ⇈ | ⇊ | ⇇ |

@@ -35,7 +35,7 @@ This page is a work in progress.
 |`e`| 10<sup> *z*</sup> | Run contents of *z* as Gaia code. **N/I** | Dump contents of *z* onto the stack. |
 |`i`| Identity: push *z*. | Identity. | Identity. |
 |`l`| Length | Length | Length |
-|`t`| Totient of *z*. **N/I** |  | Transpose of *z*. One-dimensional lists are considered two be two-dimensional with 1 row. |
+|`t`| Totient of *z*. **N/I** |  | Transpose of *z*. One-dimensional lists are considered to be two-dimensional with 1 row. |
 |`v`| Reverse. | Reverse. | Reverse. |
 |`w`| Wrap: push [*z*]. | Wrap. | Wrap. |
 |`\`| Discard *z*. | Discard *z*. | Discard *z*. |

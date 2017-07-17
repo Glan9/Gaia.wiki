@@ -21,7 +21,7 @@ When a program ends, the top value of the stack is implicitly output, unless som
 
 There are two kinds of literals that can be written: numbers and strings (lists can also be written in a program, but they're a bit more complicated than simply literals).
 
-Numbers literals are written as a sequence of numbers, for example `123`. You can use a decimal point as well: `123.4` or `.5` (the latter being equivalent to `0.5`). Furthermore, negative numbers are written with a preceding `-`: `-123`.
+Numbers literals are written as a sequence of numbers, for example `123`. You can use a decimal point as well: `123.4` or `.5` (the latter being equivalent to `0.5`). Furthermore, negative numbers are written with a preceding `-`: `-123`. Furthermore, numbers can be written in subscript digits (`₀₁₂₃₄₅₆₇₈₉`) immediately following another number literal, removing the need for a separator. However, only non-negative integers can be written like this.
 
 String literals can be written in a few ways. Typically, string are written between `“` and `”`; however, either quote can be omitted if it would be at the beginning or end of a line. There are two extra tricks you can do with strings:
 
@@ -33,8 +33,9 @@ String literals can be written in a few ways. Typically, string are written betw
 `”` or omitted | Normal text; literally just the enclosed characters
 `‘` | Base-250 number. Each "digit" is the code page index of that character.
 `’` | List of code page indices. Creates a list containing the indices of each character in the code page.
+`„` | Given Gaia code inside that decomposes into operators all of the same arity, execute all of those operators in order on the same arguments, acquired before executing any.
 
-Note that `„` and `‟` are currently unimplemented, and the last two options aren't really usable since the code page is unfinished.
+Note that `‟` is currently unimplemented, and some types aren't totally usable since the code page is unfinished.
 
 In addition, `'` followed by any character is a string containing only that character.
 

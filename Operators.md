@@ -1,10 +1,6 @@
-Throughout this list, `N/I` means "not implemented". Blanks cells mean the operator is (currently) undefined for that type or combination of types.
-
-This page is a work in progress.
-
 # Nilads
 
-|   | Effect |
+|   | Value |
 |:---:|---|
 |`ø`| Empty list |
 |`Ø`| Empty string |
@@ -18,38 +14,73 @@ This page is a work in progress.
 |   | Number | String | List |
 |:---:|---|---|---|
 |`!`| 1 if *z* is 0, else 0. | 1 if *z* is empty, else 0. | 1 if *z* is empty, else 0. |
+|`‼`| 1 if *z* is non-zero, else 0. | 1 if *z* is non-empty, else 0. | 1 if *z* is non-empty, else 0. |
 |`$`| List of *z*'s digits. | List of *z*'s characters. | Stringify all contents of *z* and join with no separator. |
 |`(`| Decrement: *z*-1. | First character of *z*. | First element of *z*. |
 |`)`| Inrcrement: *z*+1. | Last character of *z*. | Last element of *z*. |
 |`:`| Duplicate: push two copies of *z*. | Duplicate. | Duplicate. |
-|`e`| 10<sup> *z*</sup> | Run contents of *z* as Gaia code. **N/I** | Dump contents of *z* onto the stack. |
+|`b`| Convert *z* to binary. |  | Convert *z* from binary. |
+|`c`| Character at code point *z*. | Code point of first character of *z*. |
+|`d`| List of the divisors of *z*. | Parse *z* as a number. | Convert from base 10. |
+|`e`| 10<sup> *z*</sup> | Run contents of *z* as Gaia code. | Dump contents of *z* onto the stack. |
+|`f`| Factorial of *z*. | Permutations of *z*. | Permutations of *z*. |
+|`g`|  | Read contents of the file given by the file path in *z*. If *z* is empty, read the source file instead. | Grade up *z* (sort the indices of *z* by their value). |
+|`h`| Convert *z* to base 16. |  | Convert *z* from base 16. |
 |`i`| Identity: push *z*. | Identity. | Identity. |
-|`l`| Length | Length | Length |
-|`t`| Totient of *z*. **N/I** |  | Transpose of *z*. One-dimensional lists are considered to be two-dimensional with 1 row. |
+|`l`| Length of *z*. | Length. | Length. |
+|`n`|  |  | Depth of *z*. |
+|`o`|  | 1 if *z* is in sorted order (increasing or decreasing), else 0. | 1 if *z* is in sorted order (increasing or decreasing), else 0. |
+|`p`| Print *z*. | Print. | Print. |
+|`q`| Print *z* plus a newline. | Printline. | Printline. |
+|`r`| Parity: *z* mod 2. |  | Get all pairs of *z*'s elements. |
+|`s`| *z*<sup> 2</sup> | Enumerate. | Enumerate: `[i, z[i]]` for `i` in 1..len(*z*). |
+|`t`| Totient of *z*. |  | Transpose of *z*. One-dimensional lists are considered to be two-dimensional with 1 row. |
+|`u`| Square root of *z*. | Remove duplicate characters from *z*. | Remove duplicate elements from *z*. |
 |`v`| Reverse. | Reverse. | Reverse. |
 |`w`| Wrap: push [*z*]. | Wrap. | Wrap. |
+|`y`| 1 if *z* is an integer, else 0. | 1 if all characters of *z* are equal, else 0. | 1 if all elements of *z* are equal, else 0. |
+|`z`| 2<sup> *z*</sup> |  | Powerset of *z*. |
 |`\`| Discard *z*. | Discard *z*. | Discard *z*. |
 |`_`| Negation: -*z*. |  | Flatten *z*. |
-|`…`| If *z* is positive, range from 0 to *z*-1. If *z* is negative, the downward range from 0 to *z*+1. If *z* is 0, []. | Word range to *z*: if *z* is purely alphabetic, the list of all "words" that come before it alphabetically. | All prefixes of *z*: each element is mapped to the elements before it, including itself. |
-|`┅`| If *z* is positive, range from 1 to *z*. If *z* is negative, the downward range from -1 to *z*. If *z* is 0, [0]. | Character range from NUL to the first character in *z*. | All suffixes of *z*: each element is mapped to the elements after it, including itself. |
-|`Σ`| Digital sum. |  |  |
-|`⌋`| Floor. | Lowercase. | Push the first element of *z*, while leaving *z* on the stack below it. |
-|`⌉`| Ceil. | Uppercase. | Push the lasst element of *z*, while leaving *z* on the stack below it. |
-|`ọ`| Sign: -1 if *z* is negative, 0 if *z* is 0, 1 if *z* is positive. | Trim: remove leading and trailing whitespace from *z*. | Deltas: the differences between consecutive elements of *z*. |
+|`~`| Bitwise negate. | Swap case of letters in *z*. |  |
+|`…`| If *z* is positive, range from 0 to *z*-1. If *z* is negative, the downward range from 0 to *z*+1. If *z* is 0, []. | All prefixes of *z*: each element is mapped to the elements before it, including itself. | Prefixes. |
+|`┅`| If *z* is positive, range from 1 to *z*. If *z* is negative, the downward range from -1 to *z*. If *z* is 0, [0]. | All suffixes of *z*: each element is mapped to the elements after it, including itself. | Suffixes. |
+|`Σ`| Digital sum. |  | Sum of *z*. |
+|`Π`| Digital product. |  | Product of *z*. |
+|`⌋`| Floor. | Lowercase. | Minimum of *z*. |
+|`⌉`| Ceil. | Uppercase. | Maximum of *z*. |
+|`ċ`| List containing *z* 0's. | List of the code points of the characters in *z*. | List of indices of *z*: `range(len(z))` |
+|`ḋ`| Prime factors of *z* as [factor, exponent] pairs. | All contiguous substrings of *z*. | All contiguous sublists of *z*. |
+|`ė`| cos(*z*). | Run-length encoding of *z*. | Run-length encoding of *z*. |
+|`ḟ`| Subfactorial of *z*. | Derangements of *z*. | Derangements of *z*. |
 |`ḣ`| *z* times 2. | The last character of *z*. | The last element of *z*. |
-|`ḥ`| *z* divided by 2. | The first character of *z*. | The first element of *z*. |
+|`ṁ`| Pop the stack value at index *z* and push it (1 is the top of the stack). |  | Get all the maximal elements of *z*. |
+|`ṅ`| List of the first *z* prime numbers. | Pull out the first character of *z*, leaving the rest on the stack below it. | Pull out the first element of *z*, leaving the rest on the stack below it. |
+|`ȯ`| Sign of *z*: -1 if negative, 0 if 0, 1 if positive. | Sort *z*. | Sort *z*. |
+|`ṗ`| 1 if *z* is prime, else 0. |  |  |
+|`ṙ`| String representation of *z*. | String representation of *z*. | String representation of *z*. |
 |`ṡ`| sin(*z*). | Split *z* on spaces. | Join *z* with spaces. |
-|`ṣ`| arcsin(*z*). | Split *z* on newlines. | Join *z* with newlines. |
 |`ṫ`| tan(*z*). | Palindromize: turn *z* into a palindrome by taking all but the last character, reversing it, and appending it to the original *z*. | Palindromize: turn *z* into a palindrome by taking all but the last element, reversing it, and appending it to the original *z*. |
-|`ż`| 2<sup> *z*</sup>. |  | Powerset of *z*. **N/I** |
-|``|  |  |  |
+|`ẋ`| Reciprocal: 1/*z*. | Split *z* into runs of the same character. | Split *z* into runs of the same element. |
+|`ẏ`| 1 if *z* is positive, else 0. | 1 if there are no lowercase letters in *z*, else 0. | 1 if there are no falsy elements in *z*, else 0. |
+|`ḍ`| List of prime factors of *z*. | All partitions of *z*. | All partitions of *z*. |
+|`ẹ`| arccos(*z*). |  | Run-length decode *z*. |
+|`ḥ`| *z* divided by 2. | The first character of *z*. | The first element of *z*. |
+|`ṃ`| Copy the stack value at index *z* and push it (1 is the top of the stack). |  | Get all the minimal elements of *z*. |
+|`ṇ`| Push the *z*<sup>th</sup> prime number. | Pull out the last character of *z*, leaving the rest on the stack below it. | Pull out the last element of *z*, leaving the rest on the stack below it. |
+|`ọ`| Sign: -1 if *z* is negative, 0 if *z* is 0, 1 if *z* is positive. | Trim: remove leading and trailing whitespace from *z*. | Deltas: the differences between consecutive elements of *z*. |
+|`ṛ`| Random integer from 1 to *z*. | Randomly choose a character from *z* and push it. | Randomly choose an element from *z* and push it. |
+|`ṣ`| arcsin(*z*). | Split *z* on newlines. | Join *z* with newlines. |
+|`ṭ`| arctan(*z*). | 1 if *z* is a palindrome, else 0. | 1 if *z* is a palindrome, else 0. |
+|`ụ`| 1 if *z* is a perfect square, else 0. | Extract words: split by newlines, then split each resulting string by spaces. | Join any elements of *z* that are lists with spaces, then join *z* with newlines. |
+|`ỵ`| 1 if *z* is negative, else 0. | 1 if there are no uppercase letters in *z*, else 0. | 1 if there are no truthy elements in *z*, else 0. |
 
 # Dyads
 
 
 # Extended Nilads
 
-|   | Effect |
+|   | Value |
 |:---:|---|
 |`₵A`| Uppercase alphabet: `'ABCDEFGHIJKLMNOPQRSTUVWXYZ'`. |
 |`₵C`| Uppercase consonants: `'BCDFGHJKLMNPQRSTVWXYZ'`. |
@@ -81,7 +112,7 @@ None to speak of...
 
 # Date/time nilads
 
-|   | Effect |
+|   | Value |
 |:---:|---|
 |`∂a`| 0 if a.m., 1 if p.m. |
 |`∂A`| AM or PM, as string |

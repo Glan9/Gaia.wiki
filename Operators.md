@@ -80,3 +80,40 @@ This page is a work in progress.
 None to speak of...
 
 # Date/time nilads
+
+|   | Effect |
+|:---:|---|
+|`∂a`| 0 if a.m., 1 if p.m. |
+|`∂A`| AM or PM, as string |
+|`∂d`| Day of the month, 1-31 |
+|`∂D`| Day of the month, 1-31, as string with leading 0 |
+|`∂h`| Hour, 0-23 |
+|`∂H`| Hour, 0-23, as a string with leading 0 |
+|`∂i`| Hour, 1-12 |
+|`∂I`| Hour, 1-12, as a string with leading 0 |
+|`∂k`| List containing the days in each month: `[31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]` |
+|`∂K`| List containing the days in each month in a leap year: `[31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]` |
+|`∂l`| 1 if the current year is a leap year, else 0 |
+|`∂L`| The next leap year after the current year |
+|`∂m`| Month, 1-12 |
+|`∂M`| Month, 1-12, as string with leading 0 |
+|`∂n`| Minute, 0-59 |
+|`∂N`| Minute, 0-59, as string with leading 0 |
+|`∂o`| List containing short names of the months: `["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]` |
+|`∂O`| List containing full names of the months: `["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]` |
+|`∂q`| List containing short forms of the names of the days of the week: `["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]` |
+|`∂Q`| List containing the full names of the days of the week: `["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]` |
+|`∂s`| Second, 0-59 |
+|`∂S`| Second, 0-59, as string with leading 0 |
+|`∂t`| Time, as a list of [hour (0-23), minute (0-59), second (0-59)] |
+|`∂T`| Time, as a list of [hour (1-12), am/pm, minute (0-59), second (0-59)] |
+|`∂u`| Milliseconds, 0-999 |
+|`∂U`| Microseconds, 0-999,999 |
+|`∂w`| Day of the week, 1-7 = Sunday to Saturday |
+|`∂W`| Day of the week, 1-7 = Monday to Sunday |
+|`∂x`| Date, as a list of [year, month, day] |
+|`∂X`| Datetime, as a list of [year, month, day, day of the week, hour, minute, second, milliseconds] (assume each is the lowercase version of its respective nilad) |
+|`∂y`| Year, as a straight number |
+|`∂Y`| Last 2 digits of the year, as number |
+|`∂Z`| Time stamp: number of milliseconds passed since 00:00:00 January 1st, 1970 |
+|`∂z`| Time zone, as hours difference from GMT/UTC |

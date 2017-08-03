@@ -8,18 +8,8 @@ This page is a work in progress.
 |:---:|---|
 |`ø`| Empty list |
 |`Ø`| Empty string |
-|`¶`| String containing just a linefeed |
+|`¶`| String containing just a linefeed. Also replaced by a linefeed when inside a string literal. |
 |`§`| String containing just a space |
-|`₵C`| All consonants, including y: `'bcdfghjklmnpqrstvwxyz'`|
-|`₵D`| Digits: `'0123456789'` |
-|`₵E`| Euler's number |
-|`₵L`| Lowercase alphabet: `'abcdefghijklmnopqrstuvwxyz'` |
-|`₵P`| Pi |
-|`₵Q`| QWERTY: `['qwertyuiop', 'asdfghjkl', 'zxcvbnm']` |
-|`₵U`| Uppercase alphabet: `'ABCDEFGHIJKLMNOPQRSTUVWXYZ'` |
-|`₵V`| Vowels, excluding y: `'aeiou'` |
-|`₵X`| Consonants, excluding y: `'bcdfghjklmnpqrstvwxz'` |
-|`₵Y`| Vowels, including y: `'aeiouy'` |
 
 # Monads
 
@@ -55,3 +45,38 @@ This page is a work in progress.
 |``|  |  |  |
 
 # Dyads
+
+
+# Extended Nilads
+
+|   | Effect |
+|:---:|---|
+|`₵A`| Uppercase alphabet: `'ABCDEFGHIJKLMNOPQRSTUVWXYZ'`. |
+|`₵C`| Uppercase consonants: `'BCDFGHJKLMNPQRSTVWXYZ'`. |
+|`₵D`| Digits: `0123456789`. |
+|`₵E`| Euler's number. |
+|`₵H`| Uppercase hex digits: `'0123456789ABCDEF'`. |
+|`₵P`| Pi. |
+|`₵Q`| Uppercase QWERTY: `['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM']`. |
+|`₵R`| All printable ASCII characters. |
+|`₵V`| Uppercase vowels: `'AEIOU'`. |
+|`₵W`| Word characters: `'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_'`. |
+|`₵X`| Uppercase consonants excluding y: `'BCDFGHJKLMNPQRSTVWXZ'`. |
+|`₵Y`| Uppercase vowels including y: `'AEIOUY'`. |
+|`₵a`| Lowercase alphabet: `'abcdefghijklmnopqrstuvwxyz'`. |
+|`₵c`| Lowercase consonants: `'bcdfghjklmnpqrstvwxyz'`. |
+|`₵h`| Lowercase hex digits: `'0123456789abcdef'`. |
+|`₵q`| Lowercase QWERTY: `['qwertyuiop', 'asdfghjkl', 'zxcvbnm']`. |
+|`₵r`| The Gaia codepage. |
+|`₵v`| Lowercase vowels: `'aeiou'`. |
+|`₵x`| Lowercase consonants excluding y: `'bcdfghjklmnpqrstvwxz'`. |
+|`₵y`| Lowercase vowels including y: `'aeiouy'`. |
+
+# Extended Monads
+
+
+# Extended Dyads
+
+None to speak of...
+
+# Date/time nilads

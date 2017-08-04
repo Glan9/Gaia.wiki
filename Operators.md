@@ -108,7 +108,7 @@ In this list, **x** and **y** are the arguments when the types are the same. Whe
 |`×`| **x** times **y**. | Repeat **s** **n** times. | Repeat **l** **n** times. | Cartesian product of **x** and **y**. | Join **l** by **s**. | Cartesian product of **x** and **y**. |
 |`÷`| **x** divided by **y**. | Split **s** into **n** roughly equal-length chunks. | Split **l** into **n** roughly equal-length chunks. | Split **x** around occurrences of **y**. | Split **l** around instances of **s**. | Split **x** around occurrences of **y** (as a sublist). |
 |`⁻`| **x** minus **y**. |  | Remove all instances of **n** from **l**. |  | Remove all instances of **s** from **l**. | For each element of **y**, remove all instances of it from **x**. |
-|`¤`| Swap: Push **y**, then **x**. | Push **y**, then **x**. | Push **y**, then **x**. | Push **y**, then **x**. | Push **y**, then **x**. | Push **y**, then **x**. |
+|`¤`| Swap: Push **y**, then **x**. | Swap | Swap | Swap | Swap | Swap |
 |`Ė`| 1 if **y** divides **x**, else 0. |  | 1 if **l** contains **n**, else 0 |  | 1 if **l** contains **s**, else 0 | 1 if **x** contains **y** (as an element), else 0 |
 |`Ṁ`| Maximum of **x** and **y**. |  |  | Maximum of **x** and **y**. |  | Maximum of **x** and **y**. |
 |`Ṃ`| Minimum of **x** and **y**. |  |  | Minimum of **x** and **y**. |  | Minimum of **x** and **y**. |

@@ -11,7 +11,7 @@ Below is a table of all metas. As per usual, **z** is the argument to a monad, *
 |`¡`| 1 | 1 | If **z** is falsy, execute the operator. Do nothing otherwise. |
 |`ₔ`| 1 | inherit | Push an extra copy of the arguments in swapped order, then run the operator. This only alters the behaviour of dyads. |
 |`₌`| 1 | inherit | Push an extra copy of the arguments before executing the operator. |
-|`¦`| 1 | inherit | Map. For each element of **z**, run the operator on a separate stack. Concatenate the final stacks from each element into one arary and push it. If the operator is a dyad, iterate over the left-most list and use the other argument as an extra parameter to each execution. |
+|`¦`| 1 | inherit | Map. For each element of **z**, run the operator on a separate stack. Concatenate the final stacks from each element into one list and push it. If the operator is a dyad, iterate over the left-most list and use the other argument as an extra parameter to each execution. |
 |`⁇`| 1 | inherit | Select. For each element of **z**, run the operator on a separate stack. If the top of the stack after that is falsy, remove it from **z**. If the operator is a dyad, iterate over the left-most list and use the other argument as an extra parameter to each execution. |
 |`⁈`| 1 | inherit | Reject. Same as `⁇`, but rejects elements that give a truthy result. |
 |`⊢`| 1 | 1 | Reduce. If **z** is empty, push 0. Otherwise, on a separate stack, push the first element of **z**, then one-by-one push each other element of **z** and execute the operator after each push. Push the final stack as a list. |

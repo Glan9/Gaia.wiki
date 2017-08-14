@@ -84,8 +84,8 @@ In this list, **x** and **y** are the arguments when the types are the same. Whe
 
 |     | Num, Num | Num, Str | Num, List | Str, Str | Str, List | List, List |
 |:---:|----------|----------|-----------|----------|-----------|------------|
-|`%`| **x** mod **y**. | Every **n**<sup>th</sup> character of **s**. | Every **n**<sup>th</sup> element of **l**. | Split **x** around occurences of **y**, but keep the separators in the result. |  |  |
-|`&`| **x** bitwise AND **y**. | Repeat each character of **s** **n** times. | Repeat each element of **l** **n** times. |  |  | Set intersection of **x** and **y**. |
+|`%`| **x** mod **y**. | Every **n**<sup>th</sup> character of **s**. | Every **n**<sup>th</sup> element of **l**. | Split **x** around occurrences of **y**, but keep the separators in the result. | Split **l** around instances of **s**, but keep the separators in the result. | Split **x** around occurrences of **y** as a sublist, but keep the separators in the result. |
+|`&`| **x** bitwise AND **y**. | Repeat each character of **s** **n** times. | Repeat each element of **l** **n** times. | Set intersection of the characters of x and y. |  | Set intersection of **x** and **y**. |
 |`*`| **x**<sup> **y**</sup>. |  | Cartesian power of **l** by **n**. |  |  |  |
 |`+`| **x** + **y**. | **n** concatenated to **s**. | **n** added into **l**. | **y** concatenated to **x**. | **s** added into **l**. | **y** concatenated to **x**. |
 |`,`| Pair: push [**x**, **y**]. | Pair. | Pair. | Pair. | Pair. | Pair. |
@@ -95,28 +95,29 @@ In this list, **x** and **y** are the arguments when the types are the same. Whe
 |`=`| 1 if **x** = **y**, else 0. | **n**<sup> th</sup> character of **s**. | **n**<sup> th</sup> element of **l**. | 1 if **x** = **y**, else 0. |  | 1 if **x** = **y**, else 0. |
 |`>`| 1 if **x** is greater than **y**, else 0. | All but the first **n** character of **s**. | All but the first **n** elements of **l**. | 1 if **x** is lexicographically after **y**, else 0. |  | 1 if **x** is lexicographically after **y**, else 0. |
 |`B`| Convert **x** to base **y**. | Convert **n** to base len(**s**), then (0-based) index each digit into **s**. | Convert **l** from base **n**. | For each character in **x**, get its (0-based) index in **y**. Convert the resulting indices from base len(**y**). |  |  |
-|`C`| Compare: -1 if **x**<**y**, 0 if **x**=**y**, 1 if **x**>**y**. |  | The number of times **n** appears in **l**. | The number of times **y** appears in **x** (non-overlapping). | The number of times **s** appears in **l**. |  |
-|`I`| Round **x** to **y** decimal places. |  | Index of first appearance **n** in **l**. | Index of first occurrence of **y** in **x**. | Index of **s** in **l**. | Index of first occurrence of **y** in **x** as a sublist. |
+|`C`| Compare: -1 if **x**<**y**, 0 if **x**=**y**, 1 if **x**>**y**. | Count the occurrences of **n** in **s**. | The number of times **n** appears in **l**. | The number of times **y** appears in **x** (non-overlapping). | The number of times **s** appears in **l**. | Count the occurrences of **y** as a sublist of **x**. |
+|`I`| Round **x** to **y** decimal places. | Index of first appearance **n** in **s**. | Index of first appearance **n** in **l**. | Index of first occurrence of **y** in **x**. | Index of **s** in **l**. | Index of first occurrence of **y** in **x** as a sublist. |
 |`S`|  | Split **s** into two sections, the first of which has length **n**. | Split **l** into two sections, the first of which has length **n**. | Split **x** around the first occurrence of **y**. | Split **l** around first occurence of **s**. | Split **x** around the first occurrence of **y** (as a sublist). |
 |`Z`| Divmod; push **x**/**y** and **x**%**y**. | Unzip **s** by **n**. | Unzip **l** by **n**. | Interleave **x** and **y**. |  | Interleave **x** and **y**. |
-|`^`| **x** bitwise XOR **y**. |  |  |  |  | Symmetric set difference of **x** and **y**. |
-|`\|`| **x** bitwise OR **y**. |  |  |  |  | Set union of **x** and **y**. |
+|`^`| **x** bitwise XOR **y**. |  |  | Symmetric set difference of the characters of **x** and **y**. |  | Symmetric set difference of **x** and **y**. |
+|`\|`| **x** bitwise OR **y**. |  |  | Set union of the characters of **x** and **y**. |  | Set union of **x** and **y**. |
 |`⊂`| 1 if **x** <= **y**, else 0. | Stretch left; repeat the first character of **s** enough times to make it at least length **n**. Use spaces if **s** is empty. | Stretch left; repeat the first element of **l** enough times to make it at least length **n**. Use `0`s if **l** is empty. | 1 if **x** is a subset of **y**, else 0. |  | 1 if **x** is a subset of **y**, else 0. |
 |`⊃`| 1 if **x** >= **y**, else 0. | Stretch right; repeat the last character of **s** enough times to make it at least length **n**. Use spaces if **s** is empty. | Stretch right; repeat the last element of **l** enough times to make it at least length **n**. Use `0`s if **l** is empty. | 1 if **x** is a superset of **y**, else 0. |  | 1 if **x** is a superset of **y**, else 0. |
 |`∧`| Logical AND. | Logical AND. | Logical AND. | Logical AND. | Logical AND. | Logical AND. |
 |`∨`| Logical OR. | Logical OR. | Logical OR. | Logical OR. | Logical OR. | Logical OR. |
 |`×`| **x** times **y**. | Repeat **s** **n** times. | Repeat **l** **n** times. | Cartesian product of **x** and **y**. | Join **l** by **s**. | Cartesian product of **x** and **y**. |
 |`÷`| **x** divided by **y**. | Split **s** into **n** roughly equal-length chunks. | Split **l** into **n** roughly equal-length chunks. | Split **x** around occurrences of **y**. | Split **l** around instances of **s**. | Split **x** around occurrences of **y** (as a sublist). |
-|`⁻`| **x** minus **y**. |  | Remove all instances of **n** from **l**. |  | Remove all instances of **s** from **l**. | For each element of **y**, remove all instances of it from **x**. |
+|`⁻`| **x** minus **y**. |  | Remove all instances of **n** from **l**. | Remove all characters in **y** from **x**. | Remove all instances of **s** from **l**. | For each element of **y**, remove all instances of it from **x**. |
 |`¤`| Swap: Push **y**, then **x**. | Swap | Swap | Swap | Swap | Swap |
-|`Ė`| 1 if **y** divides **x**, else 0. |  | 1 if **l** contains **n**, else 0 |  | 1 if **l** contains **s**, else 0 | 1 if **x** contains **y** (as an element), else 0 |
-|`Ṁ`| Maximum of **x** and **y**. |  |  | Maximum of **x** and **y**. |  | Maximum of **x** and **y**. |
-|`Ṃ`| Minimum of **x** and **y**. |  |  | Minimum of **x** and **y**. |  | Minimum of **x** and **y**. |
+|`Ė`| 1 if **y** divides **x**, else 0. | 1 if **n** is in **s**, else 0. | 1 if **l** contains **n**, else 0 | 1 if **y** appears in **x**, else 0. | 1 if **l** contains **s**, else 0 | 1 if **x** contains **y** (as an element), else 0 |
+|`Ṁ`| Maximum of **x** and **y**. |  | Treating **l** as a 2D array, rotate it clockwise **n** times. | Maximum of **x** and **y**. |  | Maximum of **x** and **y**. |
+|`Ṃ`| Minimum of **x** and **y**. |  | Treating **l** as a 2D array, rotate it counterclockwise **n** times. | Minimum of **x** and **y**. |  | Minimum of **x** and **y**. |
 
 # Extended Nilads
 
 |   | Value |
 |:---:|---|
+|`€.`| Debug info: print the contents of the stack. |
 |`₵A`| Uppercase alphabet: `'ABCDEFGHIJKLMNOPQRSTUVWXYZ'`. |
 |`₵C`| Uppercase consonants: `'BCDFGHJKLMNPQRSTVWXYZ'`. |
 |`₵D`| Digits: `0123456789`. |

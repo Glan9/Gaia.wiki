@@ -21,6 +21,12 @@ Below is a table of all metas. As per usual, **z** is the argument to a monad, *
 |`‡`| 1 | 2 | Table. If the operator is a monad, execute it on the second from the top element only. If it's a dyad, execute it for each pair in the Cartesian product of the lists **x** and **y**. |
 |`↺`| 2 | 0 | While loop. Execute the first operator. If it gave a truthy result, execute the second operator and repeat. |
 |`↻`| 2 | 0 | Until loop. Execute the first operator. If it gave a falsy result, execute the second operator and repeat. |
+|`°`| 1 | 0 | Until-done loop. Execute the operator until the top of the stack (not popped) is the same from two consecutive iterations. |
+|`º`| 1 | 0 | Until-different loop. Execute the operator until the top of the stack (not popped) from two consecutive iterations are different. |
+|`ª`| 1 | 0 | While-unique loop. Execute the operator until the top of the stack (not popped) after an iteration is the same as the top-of-stack from a previous iteration. |
 |`∞`| 1 | 0 | Infinite loop. Infinitely execute the operator. |
 |`∆`| 1 | inherit | Find index. Find the index of the first element in the list to give a truthy result when run through the operator. If the operator is a dyad, iterate over the left-most list using the other argument as an extra parameter on each execution. |
 |`∇`| 1 | inherit | Find element. Same as `∆`, but returns the element instead of the index. |
+|`∫`| 1 | inherit | Map the operator over the list **z**, as `¦` would do. Push **z** sorted in ascending order according to results of mapping. |
+|`⌡`| 1 | inherit | Do the same as with `∫`, but return the minimal element. |
+|`⌠`| 1 | inherit | Do the same as with `∫`, but return the maximal element. |

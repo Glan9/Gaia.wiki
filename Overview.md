@@ -21,7 +21,9 @@ When a program ends, the top value of the stack is implicitly output, unless som
 
 There are two kinds of literals that can be written: numbers and strings (lists can also be written in a program, but they're a bit more complicated than simply literals).
 
-Numbers literals are written as a sequence of numbers, for example `123`. You can use a decimal point as well: `123.4` or `.5` (the latter being equivalent to `0.5`). Furthermore, negative numbers are written with a preceding `-`: `-123`. Numbers can also be written in subscript digits (`₀₁₂₃₄₅₆₇₈₉`) immediately following another number literal, removing the need for a separator. However, only non-negative integers can be written like this. (Note that subscript digits have a different meaning in any other context)
+Numbers literals are written as a sequence of numbers, for example `123`, or optionally with a decimal point: `123.4`. Having a decimal point at the start of the literal adds an implicit `0` before (`.123` is `0.123`), and have the decimal point at the end of the literal adds an implicit `5` after (`12.` is `12.5`). Thus, simply `.` is a shortcut for `0.5`. Negative numbers are written with a preceding `-`: `-123`. `-` by itself means `-1`.
+
+Numbers can also be written in subscript digits (`₀₁₂₃₄₅₆₇₈₉`) immediately following another number literal, removing the need for a separator. However, only non-negative integers can be written like this. (Note that subscript digits have a different meaning in any other context)
 
 String literals can be written in a few ways. Typically, string are written between `“` and `”`; however, either quote can be omitted if it would be at the beginning or end of a line. There are two extra tricks you can do with strings:
 

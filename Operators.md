@@ -56,9 +56,9 @@
 |`ḋ`| Prime factors of **z** as [factor, exponent] pairs. | All contiguous substrings of **z**. | All contiguous sublists of **z**. |
 |`ė`| cos(**z**). | Run-length encoding of **z**. | Run-length encoding of **z**. |
 |`ḟ`| Subfactorial of **z**. | Derangements of **z**. | Derangements of **z**. |
-|`ḣ`| **z** times 2. | The last character of **z**. | The last element of **z**. |
+|`ḣ`| **z** times 2. | Remove the last character of **z**. | Remove the last element of **z**. |
 |`ṁ`| Pop the stack value at index **z** and push it (1 is the top of the stack). |  | Get all the maximal elements of **z**. |
-|`ṅ`| List of the first **z** prime numbers. | Pull out the first character of **z**, leaving the rest on the stack below it. | Pull out the first element of **z**, leaving the rest on the stack below it. |
+|`ṅ`| List of the first **z** prime numbers. | Pull out the last character of **z**, leaving the rest on the stack below it. | Pull out the last element of **z**, leaving the rest on the stack below it. |
 |`ȯ`| Sign of **z**: -1 if negative, 0 if 0, 1 if positive. | Sort **z**. | Sort **z**. |
 |`ṗ`| 1 if **z** is prime, else 0. |  |  |
 |`ṙ`| String representation of **z**. | String representation of **z**. | String representation of **z**. |
@@ -68,9 +68,9 @@
 |`ẏ`| 1 if **z** is positive, else 0. | 1 if there are no lowercase letters in **z**, else 0. | 1 if there are no falsy elements in **z**, else 0. |
 |`ḍ`| List of prime factors of **z**. | All partitions of **z**. | All partitions of **z**. |
 |`ẹ`| arccos(**z**). |  | Run-length decode **z**. |
-|`ḥ`| **z** divided by 2. | The first character of **z**. | The first element of **z**. |
+|`ḥ`| **z** divided by 2. | Remove the first character of **z**. | Remove the first element of **z**. |
 |`ṃ`| Copy the stack value at index **z** and push it (1 is the top of the stack). |  | Get all the minimal elements of **z**. |
-|`ṇ`| Push the **z**<sup>th</sup> prime number. | Pull out the last character of **z**, leaving the rest on the stack below it. | Pull out the last element of **z**, leaving the rest on the stack below it. |
+|`ṇ`| Push the **z**<sup>th</sup> prime number. | Pull out the first character of **z**, leaving the rest on the stack below it. | Pull out the first element of **z**, leaving the rest on the stack below it. |
 |`ọ`| Sign: -1 if **z** is negative, 0 if **z** is 0, 1 if **z** is positive. | Trim: remove leading and trailing whitespace from **z**. | Deltas: the differences between consecutive elements of **z**. |
 |`ṛ`| Random integer from 1 to **z**. | Randomly choose a character from **z** and push it. | Randomly choose an element from **z** and push it. |
 |`ṣ`| arcsin(**z**). | Split **z** on newlines. | Join **z** with newlines. |
